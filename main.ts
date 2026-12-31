@@ -1,11 +1,5 @@
-// Swap ASCII letter case byte by byte; every other byte is untouched,
-// so UTF-8 sequences and a BOM pass through exactly as they arrived.
-const fs = require("fs");
-const name = fs.readdirSync("/input").find((n) => n.endsWith(".in"));
-const data = fs.readFileSync("/input/" + name);
-for (let i = 0; i < data.length; i++) {
-  const b = data[i];
-  if ((b >= 65 && b <= 90) || (b >= 97 && b <= 122)) data[i] = b ^ 32;
-}
-fs.mkdirSync("/output", { recursive: true });
-fs.writeFileSync("/output/" + name.replace(/\.in$/, ".out"), data);
+// Swap ASCII case in place; non-letters (UTF-8, BOM) pass through.
+const fs=require("fs"),n=fs.readdirSync("/input").find(x=>x.endsWith(".in")),d=fs.readFileSync("/input/"+n);
+for(let i=0;i<d.length;i++){const b=d[i];if((b>64&&b<91)||(b>96&&b<123))d[i]=b^32}
+fs.mkdirSync("/output",{recursive:true});
+fs.writeFileSync("/output/"+n.replace(/\.in$/,".out"),d);
